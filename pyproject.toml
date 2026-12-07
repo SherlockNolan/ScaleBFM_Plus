@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scale-bfm-plus"
+version = "0.1.0"
+description = "ScaleBFM tracking and SuperMimic training for G1 and Q1"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "easydict",
+    "gitpython",
+    "joblib",
+    "mujoco>=3.3,<4",
+    "numpy<2",
+    "onnx>=1.18",
+    "onnxscript",
+    "psutil",
+    "pyyaml",
+    "rich",
+    "scipy",
+    "tensorboard>=2.19",
+    "tensordict>=0.7,<0.10",
+    "torch==2.7.0",
+    "torchvision==0.22.0",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+sim = ["isaaclab", "isaaclab-assets", "isaaclab-rl", "isaaclab-tasks", "rsl-rl-lib==3.1.2"]
+export = ["onnxruntime"]
+wandb = ["wandb>=0.19"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+isaaclab = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "18c7c58d7a6758b6119401945b881e21c8ec0392", subdirectory = "source/isaaclab" }
+isaaclab-assets = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "18c7c58d7a6758b6119401945b881e21c8ec0392", subdirectory = "source/isaaclab_assets" }
+isaaclab-rl = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "18c7c58d7a6758b6119401945b881e21c8ec0392", subdirectory = "source/isaaclab_rl" }
+isaaclab-tasks = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "18c7c58d7a6758b6119401945b881e21c8ec0392", subdirectory = "source/isaaclab_tasks" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.extra-build-dependencies]
+flatdict = ["setuptools<81"]
+isaaclab = ["toml"]
+isaaclab-assets = ["toml"]
+isaaclab-rl = ["toml"]
+isaaclab-tasks = ["toml"]

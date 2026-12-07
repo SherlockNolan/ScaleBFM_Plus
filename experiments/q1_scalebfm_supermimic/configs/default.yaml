@@ -1,0 +1,6 @@
+robot: configs/robot/q1.yaml
+environment: configs/environment/flat_q1.yaml
+algorithm: configs/algorithm/supermimic_single_gpu.yaml
+motion_path: datasets/q1_scalebfm/packed_train
+validation_path: datasets/q1_scalebfm/packed_validation
+seed: 42

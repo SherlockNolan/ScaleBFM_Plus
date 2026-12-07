@@ -1,0 +1,21 @@
+robot: configs/robot/q1.yaml
+environment: configs/environment/flat_q1.yaml
+algorithm: configs/algorithm/supermimic_single_gpu.yaml
+motion_path: datasets/q1_scalebfm/smoke_train
+seed: 42
+num_envs: 16
+max_iterations: 2
+check: true
+overrides:
+  agent.supermimic.compile: false
+  agent.eval_max_steps: 8
+  agent.save_interval: 2
+  agent.supermimic.eval_interval_updates: 0
+  agent.supermimic.log_interval: 1
+  agent.supermimic.warmup_env_steps: 16
+  agent.supermimic.wm_only_updates: 1
+  agent.supermimic.wm_batches_per_update: 1
+  agent.supermimic.wm_batch_size: 16
+  agent.supermimic.imagination_batch_size: 16
+  agent.supermimic.actor_micro_batch_size: 8
+  agent.supermimic.critic_mini_batches: 2

@@ -1,0 +1,14 @@
+robot: configs/robot/q1.yaml
+environment: configs/environment/flat_q1.yaml
+algorithm: configs/algorithm/supermimic_single_gpu.yaml
+motion_path: datasets/q1_scalebfm/packed_train
+validation_path: datasets/q1_scalebfm/packed_validation
+seed: 42
+max_iterations: 2
+check: true
+overrides:
+  agent.supermimic.compile: false
+  agent.eval_max_steps: 8
+  agent.supermimic.eval_interval_updates: 0
+  agent.supermimic.log_interval: 1
+  agent.supermimic.wm_only_updates: 1

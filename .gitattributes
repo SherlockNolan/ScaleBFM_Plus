@@ -1,0 +1,4 @@
+* text=auto
+*.sh text eol=LF
+docs/assets/scaletrack/*.gif filter=lfs diff=lfs merge=lfs -text
+artifacts/exports/supermimic_m/*.pt filter=lfs diff=lfs merge=lfs -text

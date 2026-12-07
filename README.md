@@ -1,4 +1,11 @@
-# ScaleBFM
+# ScaleBFM Plus
+
+This fork adds Q1 training with the masked ScaleBFM transformer and the SuperMimic world-model runner.
+
+- [Q1 experiment and launch procedure](experiments/q1_scalebfm_supermimic/README.md)
+- [TensorBoard metrics](docs/tensorboard.md)
+- [Checkpoint register](docs/checkpoints.md)
+- [Repository instructions](AGENTS.md)
 
 The official implementation of *Scaling Behavior Foundation Model for Humanoid Robots*.
 
@@ -42,19 +49,19 @@ pipeline. It packages retargeted robot trajectories into motion datasets and
 pretrains BFMs through motion tracking in IsaacLab using the bundled RSL-RL
 implementation. It currently provides a complete pretraining pipeline for the
 Unitree G1 humanoid, including single- and multi-GPU training, policy playback, and export.
-Besides PPO, it supports SuperMimic-style training through a learned differentiable world model: each training
-step is 26× faster, and the released SuperMimic checkpoint tracks on par with the official ScaleBFM-M (see
-[Fast training with a learned world model](ScaleTrack/README.md#fast-training-with-a-learned-world-model-supermimic)).
+It also supports SuperMimic training through a learned differentiable world model. The upstream G1
+benchmark reports a 26× reduction in time per update and tracking comparable to ScaleBFM-M. See
+[Fast training with a learned world model](docs/scaletrack.md#fast-training-with-a-learned-world-model-supermimic).
 
 The training code and documentation are available in
-**[ScaleTrack](ScaleTrack/README.md)**. See the guide for environment and robot
+**[ScaleTrack](docs/scaletrack.md)**. See the guide for environment and robot
 asset setup, motion preparation and packaging, policy training, playback, and
 export.
 
 <p align="center">
-  <img src="ScaleTrack/assets/demos/example_1.gif" alt="ScaleTrack motion-tracking demo 1" width="32%">
-  <img src="ScaleTrack/assets/demos/example_2.gif" alt="ScaleTrack motion-tracking demo 2" width="32%">
-  <img src="ScaleTrack/assets/demos/example_3.gif" alt="ScaleTrack motion-tracking demo 3" width="32%">
+  <img src="docs/assets/scaletrack/example_1.gif" alt="ScaleTrack motion-tracking demo 1" width="32%">
+  <img src="docs/assets/scaletrack/example_2.gif" alt="ScaleTrack motion-tracking demo 2" width="32%">
+  <img src="docs/assets/scaletrack/example_3.gif" alt="ScaleTrack motion-tracking demo 3" width="32%">
 </p>
 
 ## ScaleBridge

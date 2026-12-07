@@ -1,0 +1,7 @@
+max_iterations: 10000
+overrides:
+  agent.supermimic.budget_mode: updates
+  agent.supermimic.max_train_hours: null
+  agent.supermimic.actor_checkpointing: true
+  agent.supermimic.actor_micro_batch_size: 256
+  agent.supermimic.eval_interval_updates: 1000

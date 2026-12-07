@@ -1,0 +1,4 @@
+headless: true
+num_envs: 4096
+overrides:
+  env.commands.motion.motion_storage: cpu_mmap

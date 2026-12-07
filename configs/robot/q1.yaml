@@ -1,0 +1,4 @@
+task: Q1-BFM-Transformer-Tracking-SuperMimic
+assets:
+  - assets/robots/q1/q1_22dof_box.urdf
+  - assets/robots/q1/q1_contact_v2.xml
